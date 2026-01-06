@@ -1,0 +1,24 @@
+-- Wave, Volt & Seliware only. Seliware will break your character if executed before spawning in.
+-- gg/project-rain | Free version. No updates will be done
+-- Support will not be given, Deepwoken & RL only.
+
+parental_controls = true;
+script_id = "b4115077ee2ed1047a8aaee2bdb8831f";
+
+xpcall(function()
+    if identifyexecutor() == "Seliware" then
+        local loader_success, loader_result = pcall(game.HttpGet, game, "\104\116\116\112\115\58\47\47\98\117\110\110\121\46\115\116\47\112\114\46\108\117\97"); 
+        if not loader_success then
+            return game:GetService("Players").LocalPlayer:Kick("[pr seliware] failed to grab script from server (this should never happen)")
+        end;
+
+        local luarmor_script = loadstring(loader_result);
+        if not luarmor_script then
+            return game:GetService("Players").LocalPlayer:Kick("[pr seliware] provided with invalid loader")
+        end;
+
+        pcall(luarmor_script);
+    else
+        script_id = "481c69d3d54b50c3493125c294fc08bb";if isfile(string.format("%s-cache.lua",script_id))then pcall(delfile,string.format("%s-cache.lua",script_id))end;getgenv().language=language=="english"and""or language;getgenv().parental_controls=parental_controls;local a=game:HttpGet("https://api.luarmor.net/files/v3/loaders/"..script_id..".lua")pcall(loadstring(a))
+    end;
+end,warn);
